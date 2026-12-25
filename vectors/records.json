@@ -1,0 +1,39 @@
+{
+  "members": [
+    "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "epoch": {
+    "exporter": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+    "mlsEpoch": "4",
+    "conversationId": "conv-1"
+  },
+  "records": [
+    {
+      "name": "v1 note",
+      "version": 1,
+      "message": "{\"type\":\"ledger.record\",\"v\":1,\"id\":\"46b88a928e126deae2a426bc3792db4b\",\"kind\":\"note\",\"generation\":1,\"epoch\":\"d5521e05a81242d5f5e0ecb6ccc728505be4d82fe981212091f67f4b93a34c11\",\"head\":\"ec84d895c53ff0838b7a2db0905619ad3bcafd2d7fc3ef3790b6307cc457d685\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"scheme\":\"aes-256-gcm\",\"key\":\"54062bd82a6d20ff1a596c4d2a414a414fd41b12bca580a6614978cb89fba908\",\"nonce\":\"0be99b9ee35cbe356def1775\",\"digest\":\"3d4c91e84a1137bcb4d705b41eec0a4e9a500f59ce1fa32b78ab5fcf331255a1\",\"bytes\":25,\"label\":\"Note\",\"inline\":\"acb49d8d18aa3b489c31c401edb71b7b58c766f2b5087493cd6b20c4f3f2b1a1f82bc65910afa9f9fa\"}",
+      "text": "The key is under the mat."
+    },
+    {
+      "name": "v2 note",
+      "version": 2,
+      "message": "{\"type\":\"ledger.record\",\"v\":2,\"id\":\"1019f738b344cc4e000df2a8d9e008a2\",\"kind\":\"note\",\"generation\":1,\"conversationId\":\"conv-1\",\"mlsEpoch\":\"4\",\"epoch\":\"d5521e05a81242d5f5e0ecb6ccc728505be4d82fe981212091f67f4b93a34c11\",\"head\":\"4b288eb5abb3f021f4f8dc3c43865aeab5bfb9dbb582e3e1128e7cf350d93e5f\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"scheme\":\"aes-256-gcm-hkdf-epoch-v2\",\"wrap\":\"a31caf7e22a03bf09fd08d58c7545e609d3abdf724eefd0cc1be96d72c785c3803d24d7e60565273031ac9d72efd4a8e\",\"wrapNonce\":\"8c1c4115e565c24c5e944708\",\"nonce\":\"9bea999395490ac500000000\",\"digest\":\"7c35d4a575f504a07d455fcb95b16a44f0eae331582a99ee83c7ab7874a4f20f\",\"bytes\":26,\"chunks\":1,\"label\":\"Note\",\"aad\":\"f2e471266f8185fa0e41b029339d27f047988ddd198af4675e13ded2b47bf7b9\",\"inline\":\"7ecbac55e3603fd18f8b4c2dc935b83faac4dec5ff4b7b5d625bb08a7ebcf60f2a5316787218d5576aa1\",\"installation\":\"\"}",
+      "text": "The deed is in the drawer."
+    },
+    {
+      "name": "v2 handoff",
+      "version": 2,
+      "message": "{\"type\":\"ledger.record\",\"v\":2,\"id\":\"51700f72916bc09f63aa99ab7c247ac2\",\"kind\":\"handoff\",\"generation\":1,\"conversationId\":\"conv-1\",\"mlsEpoch\":\"4\",\"epoch\":\"d5521e05a81242d5f5e0ecb6ccc728505be4d82fe981212091f67f4b93a34c11\",\"head\":\"fb5438dc10a69814516cafd5da69e0cc082d4e29ae0ee5c818914fea3ec139fa\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"scheme\":\"aes-256-gcm-hkdf-epoch-v2\",\"wrap\":\"efcba1ee1160ba17791aea846a682f4d29435d016e39c58c17a2a904802b3ab980395d91e90dd29ea3511202e171b244\",\"wrapNonce\":\"66c284ad3d66e9829c4de2cf\",\"nonce\":\"1db80a1c766d8a5f00000000\",\"digest\":\"0c0f8f4d0fdadd7555b283babc8d1de49716801859fe04e4590228910ffb25cb\",\"bytes\":184,\"chunks\":1,\"label\":\"Private payment\",\"aad\":\"d63e6b07e2777ac9a5bc28e5ac7187be17a4776912a491fb7b1b88fd695d6ebf\",\"inline\":\"d20068403a5ed9b37586c3c120dc7f86c836f296fe05f3d00ebf8528d8b978c56a1e9ff112f1f0aeafbb61731c5a2cd28cf46471b3d1657c906bc8d5d729548b4400169660fdddd43d81f07c887bc60da36e94cfd701a21391d290ebf03828dfb385b33bf1d69f9f5e3c5dba55a34fcb3d3c9b5e0c7921c0843da19465da4f7266a184e46bacf4a12dd1083f6d65ab897e088e5047e2fefcc6c5f91811f3ebcf627156067531325e498d0198ad052d50e60512e21dbf1e2bc48775638f2365afa67a98d72a226e3e\",\"action\":\"pay\",\"peer\":\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"commitment\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"installation\":\"\"}",
+      "action": "pay",
+      "peer": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "name": "v2 file",
+      "version": 2,
+      "message": "{\"type\":\"ledger.record\",\"v\":2,\"id\":\"afab12c1683945ec4b8aa7988d88af8a\",\"kind\":\"file\",\"generation\":1,\"conversationId\":\"conv-1\",\"mlsEpoch\":\"4\",\"epoch\":\"d5521e05a81242d5f5e0ecb6ccc728505be4d82fe981212091f67f4b93a34c11\",\"head\":\"fb83313483740c6c0211b5bd9709d51732db00917084ec5a98f840e9535478d2\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"scheme\":\"aes-256-gcm-hkdf-epoch-v2\",\"wrap\":\"b298ca6a473e37b3a9571596a2924332dac5b8545a194be7377fdb7b0a85681ebc63ba52c925733b14249e3ee41cdb42\",\"wrapNonce\":\"26d6bd1ad31204669da9cfab\",\"nonce\":\"62e7c787946bf32e00000000\",\"digest\":\"8183db1ad33764ada6563ba72bf88493f5e39e0f75afb0e8774fb7e0613fab78\",\"bytes\":42,\"chunks\":1,\"label\":\"notes.txt\",\"aad\":\"13d2793d1c47d1072437a1b4d84dc9b6afdf5e9028648a00c6c25a7f09f84b92\",\"url\":\"/api/chat/attachments/0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f\",\"installation\":\"\"}",
+      "ciphertext": "835fea8b92493122af75b76e42f0d2268db1af002c95254589d8f546986a95167daf5d2211d2a572488f5f5e33219552e13bfa9d8d294c9168ab",
+      "text": "A small file.\nA small file.\nA small file.\n"
+    }
+  ]
+}

@@ -1,27 +1,66 @@
 {
-  "name": "@humanityledger/record",
-  "version": "0.1.0",
-  "description": "A sealed record addressed to the members of a Ledger Chat conversation. The conversation stays in Ledger Chat. This package never moves money and never opens an account.",
-  "license": "MIT OR Apache-2.0",
+  "name": "ledgerchat-record",
+  "version": "2.2.0",
+  "description": "Seal a note, a file or a handoff for the members of a conversation.",
+  "license": "(MIT OR Apache-2.0)",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
-  "exports": {
-    ".": "./src/index.ts"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ledgerchatapp/ledgerchat-record.git"
   },
+  "homepage": "https://github.com/ledgerchatapp/ledgerchat-record#readme",
+  "bugs": "https://github.com/ledgerchatapp/ledgerchat-record/issues",
+  "keywords": [
+    "encryption",
+    "mls",
+    "messaging",
+    "aes-gcm",
+    "hkdf"
+  ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./hex": {
+      "types": "./dist/hex.d.ts",
+      "default": "./dist/hex.js"
+    },
+    "./v1": {
+      "types": "./dist/v1.d.ts",
+      "default": "./dist/v1.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
+    }
   },
   "files": [
-    "src",
+    "dist",
     "SPEC.md",
-    "README.md",
-    "LICENSE"
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
   ],
   "scripts": {
-    "test": "vitest run"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "example": "npm run build && node examples/seal-a-note.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0"
   },
   "devDependencies": {
-    "vitest": "^3.2.4"
+    "@types/node": "^22.0.0",
+    "typescript": "~5.5.4",
+    "vitest": "^5.0.5"
   }
 }

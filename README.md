@@ -1,29 +1,80 @@
-# Ledger Record
+# ledgerchat-record
 
-A sealed object addressed to the members of a conversation. [Ledger Chat](https://github.com/humanityledger/Humanity-Ledger) is the room. This repository is the record.
+Seal a note, a file or a handoff for the members of a conversation.
 
-The chat message carries a pointer. The object itself is ciphertext. Opening it checks three things: the members are the set that was named, the version hash still matches, and the ciphertext still matches its digest. Then it decrypts.
+A record is ciphertext that opens only for the people it names. The chat message carries a pointer; opening it checks the members, the version and every byte before it decrypts anything.
 
-This package does not create accounts, does not talk to Aztec, and does not move money. A handoff record can name "open a private payment" or "open a private agreement". Ledger Chat is the only side that acts on that.
+| | |
+|---|---|
+| Version | 2.2.0 |
+| Used by | [Ledger Chat](https://github.com/ledgerchatapp/Ledger-Chat), for sealed notes and files |
+| In the app today | Notes of version 1. Version 2 needs a key that the messaging SDK does not give yet |
+| External audit | None |
 
-`0.1.0 · not externally audited`
+## Quick start
 
-## What a record is
+It needs Node 22.12 or later, or a browser with Web Crypto.
 
-* **Note.** Text, at most 8 KB, ciphertext inside the conversation. The server never receives it.
-* **File.** Up to 20 MB. Ciphertext goes to Ledger storage. The pointer carries the path `/api/chat/attachments/…` and the digest. A pointer cannot name another host.
-* **Handoff.** A payment or an agreement, plus one address. No amount, no token, no secret from the contract.
+```bash
+git clone https://github.com/ledgerchatapp/ledgerchat-record.git
+cd ledgerchat-record
+npm ci --ignore-scripts
+npm run example
+```
 
-A later version of the same record keeps the id, uses a new key, and points at the previous version hash. Someone who joins later is not given the older keys.
+```text
+message: 888 characters, without the key
+Bob reads: The deed is in the drawer.
+for other people: This record was sealed for a different set of people
+```
 
-## How Ledger Chat uses it
+## Use it
 
-The chat depends on this package. It seals a note or a file, sends the pointer as one message of type `ledger.record`, and draws a card. Lists, notifications and copy use `recordPreview`, which never includes the key.
+```js
+import { openRecord, sealNote } from 'ledgerchat-record';
 
-The record key travels inside that message because the conversation is already end-to-end encrypted. The epoch is the hash of the member ids, so a pointer cannot be moved to a different set of people without failing the version hash.
+const sealed = await sealNote({ text, members: [alice, bob], epoch, label: 'Note' });
+send(sealed.message);
 
-See [SPEC.md](SPEC.md).
+const opened = await openRecord(message, [alice, bob], epoch);
+console.log(opened.text);
+```
 
-## Licence
+`epoch` holds the 32 bytes that MLS exports for this conversation. Without them, version 2 does not seal: it fails instead of putting the key somewhere else.
 
-MIT OR Apache-2.0, the same terms as Humanity Ledger.
+| Kind | What it carries |
+|---|---|
+| Note | Text, up to 8 KiB |
+| File | Up to 20 MiB, in chunks of 64 KiB. The message holds the path and the digest |
+| Handoff | "Open a payment" or "open an agreement", and an address. Never an amount or a secret |
+
+## The two versions
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Where the key is | Inside the encrypted chat message | Wrapped with the MLS epoch secret |
+| Someone reads that message later | They can open the record | They also need the epoch secret or a stored key |
+| Sent by Ledger Chat today | Yes | No |
+
+Both keep opening. [`vectors/records.json`](vectors/records.json) has records of each kind, and a test opens them on every change.
+
+## Limits
+
+- A member can copy what they opened, or seal something false. The library stops outsiders, not the people in the conversation.
+- It adds no post-quantum protection of its own.
+- It does not send, store or pay. It seals and opens bytes.
+
+The format is in [SPEC.md](SPEC.md), and each risk in [docs/THREATS.md](docs/THREATS.md).
+
+## Development
+
+```bash
+npm test
+npm run typecheck
+```
+
+Report a vulnerability in [private](SECURITY.md).
+
+## License
+
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
